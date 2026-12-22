@@ -1,15 +1,123 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
-import {
-  ALLOYS,
-  CERTIFICATIONS,
-  INDUSTRIES,
-  KEY_METRICS,
-  PRODUCTS,
-} from "@/data/mangalData";
 
-const FEATURED_PRODUCTS = PRODUCTS.slice(0, 6);
+const KEY_METRICS = [
+  { value: "90 MT", label: "Monthly Casting Capacity", sub: "1,000+ MT/PA Investment Casting" },
+  { value: "80,000", label: "Total Sq. Ft. Facility", sub: "36,000 Sq. Ft. Manufacturing" },
+  { value: "50+", label: "Alloy Grades Poured", sub: "Ferrous & Non-Ferrous" },
+  { value: "100g – 90 kg", label: "Single Piece Weight", sub: "Up to 500×500×400 mm" },
+];
+
+const KEY_FEATURES = [
+  { num: "01", text: "Over 80,000 sq. ft. of total area and 36,000 sq. ft. manufacturing facility." },
+  { num: "02", text: "50+ year history of excellence in Grey Cast Iron & 17+ years in Investment Casting." },
+  { num: "03", text: "Capacity to produce up to 90 metric tonnes of investment castings per month." },
+  { num: "04", text: "Single-piece components from a few grams (100g) up to 90 kg." },
+  { num: "05", text: "In-house 3D printing patterns delivering sample castings in less than 2 weeks." },
+  { num: "06", text: "Machine precision components achieving IT-6 & close tolerances." },
+];
+
+const FEATURED_PRODUCTS = [
+  {
+    id: "ball-valve",
+    name: "Ball Valve Castings",
+    industry: "Valves & Flow Control",
+    weightRange: "0.5 kg – 45 kg",
+    tolerance: "VDG P-690 / ISO 8062",
+    description: "High-integrity pressure-retaining ball valve bodies and components with superior surface finish.",
+    image: "/images/products/p15_0.jpeg",
+  },
+  {
+    id: "3cv-flange",
+    name: "3CV Flange End & Valve Parts",
+    industry: "Valves & Flow Control",
+    weightRange: "0.4 kg – 35 kg",
+    tolerance: "ISO 8062 CT5–CT6",
+    description: "Three-piece flanged end connections and precision ball valve parts.",
+    image: "/images/products/p15_3.jpeg",
+  },
+  {
+    id: "fire-assembly",
+    name: "Fire Assembly Castings",
+    industry: "Fire Fighting Systems",
+    weightRange: "0.3 kg – 18 kg",
+    tolerance: "IS:11166 / ISO 8062",
+    description: "Reliable fire assembly castings tested under strict leak and pressure norms.",
+    image: "/images/products/p15_2.jpeg",
+  },
+  {
+    id: "butterfly-valve",
+    name: "Butterfly Valve Body & Flappers",
+    industry: "Valves & Flow Control",
+    weightRange: "1.2 kg – 65 kg",
+    tolerance: "ISO 8062 CT5–CT6",
+    description: "Butterfly valve bodies and flappers engineered for zero-leakage industrial flow control.",
+    image: "/images/products/p16_2.jpeg",
+  },
+  {
+    id: "automotive-castings",
+    name: "Automotive Industry Castings",
+    industry: "Automotive & Commercial Vehicles",
+    weightRange: "0.25 kg – 25 kg",
+    tolerance: "IT-6 Close Tolerance",
+    description: "High-wear brackets, linkages, and transmission components for automotive OEMs.",
+    image: "/images/products/p16_0.jpeg",
+  },
+  {
+    id: "agri-parts",
+    name: "Agricultural Machinery Parts",
+    industry: "Automotive & Commercial Vehicles",
+    weightRange: "0.3 kg – 30 kg",
+    tolerance: "VDG P-690",
+    description: "Durable investment-cast components for heavy-duty agricultural equipment.",
+    image: "/images/products/p16_1.jpeg",
+  },
+];
+
+const INDUSTRIES = [
+  "Valves & Flow Control",
+  "Pumps & Fluid Handling",
+  "Oil & Gas",
+  "Food & Dairy Machinery",
+  "Automotive & Commercial Vehicles",
+  "Agricultural Equipment",
+  "Fire Fighting Systems",
+  "Structural & Architectural Hardware",
+  "General & Electrical Engineering",
+  "Fittings & Assemblies",
+];
+
+const ALLOYS = [
+  "300 Series Stainless Steel",
+  "400 Series Stainless Steel",
+  "Duplex & Super Duplex Stainless",
+  "Precipitation Hardening Stainless",
+  "Carbon Steel",
+  "Low Alloy Steels",
+  "Nickel Base Alloys",
+  "Cobalt Base Alloys",
+  "Copper Base Alloys",
+  "Brass & Bronze",
+];
+
+const CERTIFICATIONS = [
+  {
+    code: "ISO 9001:2015",
+    issuer: "TÜV NORD",
+    detail: "Certified Quality Management System across foundry and precision machining operations.",
+  },
+  {
+    code: "PED 2014/68/EU",
+    issuer: "European Pressure Equipment Directive",
+    detail: "Approved for pressure-retaining castings and industrial valve/pump components.",
+  },
+  {
+    code: "AD 2000-Merkblatt W0",
+    issuer: "German Pressure Vessel Standard",
+    detail: "Qualified material manufacturing for high-integrity European & global markets.",
+  },
+];
 
 const FACILITY_GALLERY = [
   { src: "/images/facility/p2_1.jpeg", label: "Shapar 80,000 Sq. Ft. Campus" },
@@ -101,34 +209,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Core Capabilities */}
+      {/* 4. 6 Key Features (From Catalogue Page 5) */}
       <section className="py-10 sm:py-12 bg-[#F8FAFC] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded border border-slate-200 bg-white">
-              <div className="w-10 h-1 bg-[#FF6200] mb-4" />
-              <h3 className="text-lg font-medium text-[#002E63]">Rapid 3D Prototyping</h3>
-              <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">
-                In-house 3D printing pattern capabilities enable sample casting delivery in less
-                than 2 weeks, accelerating OEM validation.
-              </p>
-            </div>
-            <div className="p-6 rounded border border-slate-200 bg-white">
-              <div className="w-10 h-1 bg-[#FF6200] mb-4" />
-              <h3 className="text-lg font-medium text-[#002E63]">IT-6 Precision Machining</h3>
-              <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">
-                Castings conform to VDG P-690, ISO 8062, and IS:11166, backed by CNC Turning, VMC,
-                Induction Hardening, and Cylindrical Grinding.
-              </p>
-            </div>
-            <div className="p-6 rounded border border-slate-200 bg-white">
-              <div className="w-10 h-1 bg-[#FF6200] mb-4" />
-              <h3 className="text-lg font-medium text-[#002E63]">Controlled Metallurgy</h3>
-              <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">
-                Shell firing at 800°C–1150°C and liquid metal pouring at 1550°C–1650°C with
-                spectrometer analysis on every single heat.
-              </p>
-            </div>
+          <div className="mb-6">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FF6200]">
+              Key Features
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-[#002E63]">
+              Why Global OEMs Choose Mangal Invest Cast
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {KEY_FEATURES.map((feat) => (
+              <div
+                key={feat.num}
+                className="p-5 rounded border border-slate-200 bg-white flex items-start gap-4"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-[#002E63] text-[#FFCC00] text-sm font-semibold shrink-0">
+                  {feat.num}
+                </span>
+                <p className="text-[15px] text-slate-800 leading-relaxed">{feat.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -149,7 +252,7 @@ export default function HomePage() {
               href="/products"
               className="text-sm font-medium text-[#002E63] hover:text-[#FF6200] transition-colors"
             >
-              View All 14 Product Families →
+              View All 29 Products →
             </Link>
           </div>
 
@@ -228,8 +331,8 @@ export default function HomePage() {
 
             <div className="bg-white rounded border border-slate-200 overflow-hidden">
               <Image
-                src="/images/testing/t_p11_1.jpeg"
-                alt="Universal Testing Machine and Charpy Impact"
+                src="/images/testing/t_p11_2.jpeg"
+                alt="Universal Testing Machine and Electronic Extensometer"
                 width={480}
                 height={300}
                 className="w-full h-44 object-cover"
@@ -244,8 +347,8 @@ export default function HomePage() {
 
             <div className="bg-white rounded border border-slate-200 overflow-hidden">
               <Image
-                src="/images/testing/t_p12_1.jpeg"
-                alt="NDT and CMM Inspection"
+                src="/images/testing/t_p13_1.jpeg"
+                alt="Ultrasonic, X-Ray and CMM Inspection"
                 width={480}
                 height={300}
                 className="w-full h-44 object-cover"

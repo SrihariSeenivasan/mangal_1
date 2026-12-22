@@ -1,7 +1,29 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY_INFO, TIMELINE } from "@/data/mangalData";
+import GrowthStoryGraph from "@/components/GrowthStoryGraph";
+
+const COMPANY_INFO = {
+  shortName: "MICPL",
+  tagline: "The Engineering of Excellence",
+};
+
+const CASTING_VERTICALS = [
+  {
+    vertical: "Sand Casting (Since 1965)",
+    process: "No-bake & Green sand molding",
+    moc: "Grey Cast Iron",
+    weightRange: "25 – 250 Kgs single piece",
+    capacity: "1,800 MT / PA",
+  },
+  {
+    vertical: "Investment Casting (Since 2004)",
+    process: "Lost-wax ceramic shelling (8–15 coats)",
+    moc: "Fe, Ni, Cu alloys grade (50+ alloys)",
+    weightRange: "Few grams (100g) to 90 Kg",
+    capacity: "1,000 MT / PA (90 MT / PM)",
+  },
+];
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -100,19 +122,34 @@ export default function AboutPage() {
             Six Decades of Foundry Growth
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TIMELINE.map((item) => (
-              <div
-                key={item.year}
-                className="bg-white p-6 rounded border border-slate-200 border-t-4 border-t-[#002E63]"
-              >
-                <span className="inline-block px-2.5 py-1 text-xs font-semibold bg-[#FF6200] text-white rounded">
-                  {item.year}
-                </span>
-                <h3 className="mt-4 text-lg font-medium text-[#002E63]">{item.title}</h3>
-                <p className="mt-2 text-[16px] text-slate-700 leading-relaxed">{item.detail}</p>
-              </div>
-            ))}
+          <div className="mt-8">
+            <GrowthStoryGraph />
+          </div>
+
+          {/* Dual-Vertical Capacity Table (Catalogue Page 2) */}
+          <div className="mt-10 bg-white rounded border border-slate-200 overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[#002E63] text-white text-xs uppercase tracking-wider">
+                  <th className="py-3.5 px-5">Manufacturing Vertical</th>
+                  <th className="py-3.5 px-5">Process</th>
+                  <th className="py-3.5 px-5">Material of Construction (MOC)</th>
+                  <th className="py-3.5 px-5">Weight Range</th>
+                  <th className="py-3.5 px-5">Annual Capacity</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-sm text-slate-800">
+                {CASTING_VERTICALS.map((row) => (
+                  <tr key={row.vertical}>
+                    <td className="py-3.5 px-5 font-semibold text-[#002E63]">{row.vertical}</td>
+                    <td className="py-3.5 px-5">{row.process}</td>
+                    <td className="py-3.5 px-5">{row.moc}</td>
+                    <td className="py-3.5 px-5">{row.weightRange}</td>
+                    <td className="py-3.5 px-5 font-semibold text-[#FF6200]">{row.capacity}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

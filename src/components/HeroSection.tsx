@@ -113,7 +113,7 @@ export default function HeroSection() {
                 href="/products"
                 className="inline-flex items-center justify-center px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] border border-[#FFFFFF]/60 hover:bg-[#FFFFFF] hover:text-[#002E63] transition-colors duration-200"
               >
-                All 14 Products
+                All 29 Products
               </Link>
             </div>
           </div>

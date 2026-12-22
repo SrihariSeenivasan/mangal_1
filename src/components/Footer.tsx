@@ -1,6 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { COMPANY_INFO } from "@/data/mangalData";
+
+const PLANT_ADDRESS =
+  "Survey No. 316, Plot No. 1/a, 1/b, 2, Shapar Dholara Main Road, Shapar (Veraval), Dist: Rajkot - 360024, Gujarat, India";
+const PLANT_PHONE = "+91 97263 60009";
+const PLANT_EMAIL = "info@mangalsteelcastings.com";
 
 export default function Footer() {
   return (
@@ -95,22 +99,22 @@ export default function Footer() {
               Plant &amp; Contact
             </h3>
             <p className="text-[15px] text-slate-200 leading-relaxed">
-              {COMPANY_INFO.address}
+              {PLANT_ADDRESS}
             </p>
             <div className="mt-4 space-y-1.5 text-sm">
               <p>
                 <span className="text-slate-400">Phone: </span>
                 <a href="tel:+919726360009" className="text-white hover:text-[#FF6200] transition-colors font-medium">
-                  {COMPANY_INFO.phone}
+                  {PLANT_PHONE}
                 </a>
               </p>
               <p>
                 <span className="text-slate-400">Email: </span>
                 <a
-                  href={`mailto:${COMPANY_INFO.emails[0]}`}
+                  href={`mailto:${PLANT_EMAIL}`}
                   className="text-white hover:text-[#FF6200] transition-colors font-medium"
                 >
-                  {COMPANY_INFO.emails[0]}
+                  {PLANT_EMAIL}
                 </a>
               </p>
             </div>
@@ -118,7 +122,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
-          <p>© 2026 {COMPANY_INFO.name} All rights reserved.</p>
+          <p>© 2026 Mangal Invest Cast Pvt. Ltd. All rights reserved.</p>
           <p>Shapar (Veraval), Rajkot, Gujarat, India</p>
         </div>
       </div>

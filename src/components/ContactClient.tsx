@@ -1,7 +1,14 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { COMPANY_INFO } from "@/data/mangalData";
+
+const COMPANY_INFO = {
+  name: "Mangal Invest Cast Pvt. Ltd.",
+  emails: ["info@mangalsteelcastings.com", "mail@mangalsteelcastings.com"],
+  phone: "+91 97263 60009",
+  address:
+    "Survey No. 316, Plot No. 1/a, 1/b, 2, Shapar Dholara Main Road, Shapar (Veraval), Dist: Rajkot - 360024, Gujarat, India",
+};
 
 export default function ContactClient() {
   const [submitted, setSubmitted] = useState(false);
