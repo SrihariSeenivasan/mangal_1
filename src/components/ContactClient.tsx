@@ -21,28 +21,36 @@ export default function ContactClient() {
   return (
     <div>
       {/* Header */}
-      <section className="bg-[#002E63] text-white py-14 sm:py-20">
+      <section className="bg-[#002E63]/40 text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FFCC00]">
-            Contact &amp; Request for Quote
-          </p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight">
-            Connect With Our Engineering Team
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-            Share your component specifications, alloy requirements, or investor inquiries. Our
-            team responds within 24 business hours.
-          </p>
+          <div className="bg-[#002E63]/55 backdrop-blur-sm border border-white/15 rounded-lg p-6 sm:p-10">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#FF6200]">
+              Contact &amp; Request for Quote
+            </p>
+            <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12]">
+              Connect With Our Engineering Team
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              Share your component specifications, alloy requirements, or investor inquiries. Our
+              team responds within 24 business hours.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC]">
+      <section className="py-14 sm:py-20 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* RFQ Form */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded border border-slate-200">
-              <h2 className="text-2xl font-semibold text-[#002E63]">Request a Quote (RFQ)</h2>
+            <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-lg border border-slate-200">
+              <div className="inline-flex items-center gap-2.5 mb-2">
+                <span className="h-[2px] w-6 bg-[#FF6200]" />
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6200]">
+                  RFQ Form
+                </span>
+              </div>
+              <h2 className="text-2xl font-semibold text-[#002E63] tracking-tight">Request a Quote (RFQ)</h2>
               <p className="mt-2 text-[16px] text-slate-700">
                 Provide your part details below for a technical feasibility &amp; commercial quote.
               </p>
@@ -177,12 +185,12 @@ export default function ContactClient() {
 
             {/* Direct Contact Info */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-[#002E63] text-white p-8 rounded">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FFCC00]">
+              <div className="bg-[#002E63] text-white p-8 rounded-lg">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#FF6200]">
                   Manufacturing Plant
                 </p>
                 <h3 className="mt-2 text-xl font-semibold">{COMPANY_INFO.name}</h3>
-                <p className="mt-4 text-[15px] text-slate-200 leading-relaxed">
+                <p className="mt-4 text-[15px] text-slate-300 leading-relaxed">
                   {COMPANY_INFO.address}
                 </p>
 
@@ -191,7 +199,7 @@ export default function ContactClient() {
                     <span className="text-slate-400 block text-xs uppercase">Phone</span>
                     <a
                       href="tel:+919726360009"
-                      className="font-medium text-white hover:text-[#FFCC00] transition-colors"
+                      className="font-medium text-white hover:text-[#FF6200] transition-colors"
                     >
                       {COMPANY_INFO.phone}
                     </a>
@@ -200,13 +208,13 @@ export default function ContactClient() {
                     <span className="text-slate-400 block text-xs uppercase">Email</span>
                     <a
                       href={`mailto:${COMPANY_INFO.emails[0]}`}
-                      className="font-medium text-white hover:text-[#FFCC00] transition-colors block"
+                      className="font-medium text-white hover:text-[#FF6200] transition-colors block"
                     >
                       {COMPANY_INFO.emails[0]}
                     </a>
                     <a
                       href={`mailto:${COMPANY_INFO.emails[1]}`}
-                      className="font-medium text-white hover:text-[#FFCC00] transition-colors block"
+                      className="font-medium text-white hover:text-[#FF6200] transition-colors block"
                     >
                       {COMPANY_INFO.emails[1]}
                     </a>
@@ -214,7 +222,7 @@ export default function ContactClient() {
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded border border-slate-200">
+              <div className="bg-white p-6 rounded-lg border border-slate-200">
                 <h3 className="text-base font-semibold text-[#002E63]">
                   Rapid Prototyping &amp; Sample Lead Time
                 </h3>

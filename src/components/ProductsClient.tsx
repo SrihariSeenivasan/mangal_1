@@ -330,26 +330,35 @@ export default function ProductsClient() {
       : PRODUCTS.filter((p) => p.industry === selectedIndustry);
 
   return (
-    <div>
+    <div className="bg-transparent text-black">
       {/* Header */}
-      <section className="bg-[#002E63] text-white py-12 sm:py-16">
+      <section className="bg-[#002E63]/40 text-white py-12 sm:py-16 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FFCC00]">
-            Complete Product Portfolio • 29 Product Families
-          </p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight">
-            Engineered Castings &amp; Machined Components
-          </h1>
-          <p className="mt-3 text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
-            Single-piece investment castings from <strong className="text-white">100g to 90 kg</strong>{" "}
-            and up to <strong className="text-white">500 × 500 × 400 mm</strong>, manufactured to
-            VDG P-690, ISO 8062, and IS:11166 tolerances.
-          </p>
+          <div className="bg-[#002E63]/55 backdrop-blur-sm border border-white/15 rounded-lg p-6 sm:p-10">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-300 mb-4">
+              <Link href="/" className="hover:text-white transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-[#FF6200] font-semibold">Products</span>
+            </div>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-200">
+              Complete Product Portfolio • 29 Product Families
+            </p>
+            <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12]">
+              Engineered Castings &amp; Machined Components
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+              Single-piece investment castings from <strong className="text-white font-semibold">100g to 90 kg</strong>{" "}
+              and up to <strong className="text-white font-semibold">500 × 500 × 400 mm</strong>, manufactured to
+              VDG P-690, ISO 8062, and IS:11166 tolerances.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Filter & Product Grid */}
-      <section className="py-10 sm:py-14 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Industry Filter Pills */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
@@ -361,10 +370,10 @@ export default function ProductsClient() {
                     key={industry}
                     type="button"
                     onClick={() => setSelectedIndustry(industry)}
-                    className={`px-3.5 py-2 rounded text-xs font-medium uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
+                    className={`px-4 py-2 rounded-md text-xs font-medium uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
                       active
-                        ? "bg-[#FF6200] text-white"
-                        : "bg-[#F8FAFC] text-[#002E63] border border-slate-200 hover:border-[#002E63]"
+                        ? "bg-[#002E63] text-white"
+                        : "bg-white text-slate-700 border border-slate-200 hover:border-[#002E63] hover:text-[#002E63]"
                     }`}
                   >
                     {industry}
@@ -372,37 +381,37 @@ export default function ProductsClient() {
                 );
               })}
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#002E63]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Showing {filteredProducts.length} of {PRODUCTS.length} Products
             </span>
           </div>
 
           {/* 29 Product Cards */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProducts.map((product, idx) => (
               <div
                 key={product.id}
-                className="flex flex-col justify-between rounded border border-slate-200 hover:border-[#002E63] transition-colors duration-200 bg-white overflow-hidden"
+                className="group flex flex-col justify-between rounded-lg border border-slate-200 hover:border-[#002E63] transition-colors duration-200 bg-white overflow-hidden"
               >
                 <div>
-                  <div className="relative bg-white border-b border-slate-200 h-48 flex items-center justify-center p-4">
-                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-semibold bg-[#002E63] text-[#FFCC00] rounded">
+                  <div className="relative w-full aspect-[16/10] bg-[#F8FAFC] border-b border-slate-100 p-4">
+                    <span className="absolute top-3 left-3 z-10 px-2 py-0.5 text-[10px] font-semibold tracking-wider bg-white text-[#002E63] border border-slate-200 rounded">
                       #{String(idx + 1).padStart(2, "0")}
                     </span>
                     <Image
                       src={product.image}
                       alt={product.name}
-                      width={400}
-                      height={260}
-                      className="max-h-40 w-auto object-contain"
+                      fill
+                      className="object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   </div>
                   <div className="p-5 pb-0">
-                    <span className="inline-block px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider bg-[#F1F5F9] text-[#002E63] rounded">
+                    <span className="inline-block px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider bg-[#F8FAFC] text-slate-600 border border-slate-200/80 rounded">
                       {product.industry}
                     </span>
-                    <h2 className="mt-2.5 text-lg font-semibold text-[#002E63]">{product.name}</h2>
-                    <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">
+                    <h2 className="mt-3 text-lg font-semibold text-[#002E63]">{product.name}</h2>
+                    <p className="mt-1.5 text-[15px] text-slate-600 leading-relaxed">
                       {product.description}
                     </p>
                   </div>
@@ -410,16 +419,16 @@ export default function ProductsClient() {
 
                 <div className="m-5 mt-5 pt-3.5 border-t border-slate-100 space-y-1.5 text-xs">
                   <div className="flex justify-between gap-2">
-                    <span className="text-slate-500 font-medium">Materials:</span>
+                    <span className="text-slate-500">Materials</span>
                     <span className="text-slate-900 font-medium text-right">{product.material}</span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-slate-500 font-medium">Weight Range:</span>
+                    <span className="text-slate-500">Weight Range</span>
                     <span className="text-slate-900 font-medium">{product.weightRange}</span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-slate-500 font-medium">Standard:</span>
-                    <span className="text-[#FF6200] font-semibold">{product.tolerance}</span>
+                    <span className="text-slate-500">Standard</span>
+                    <span className="text-[#002E63] font-semibold">{product.tolerance}</span>
                   </div>
                 </div>
               </div>
@@ -429,17 +438,17 @@ export default function ProductsClient() {
       </section>
 
       {/* Alloys & Catalogue Download */}
-      <section className="py-12 bg-[#F8FAFC] border-t border-slate-200">
+      <section className="py-14 bg-[#002E63]/40 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#002E63] text-white rounded-lg p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="bg-[#002E63]/50 backdrop-blur-sm border border-white/15 text-white rounded-lg p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FFCC00]">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#FF6200]">
                 50+ Alloy Grades Available
               </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-semibold">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
                 Custom Alloy &amp; Drawing-Based Manufacturing
               </h2>
-              <p className="mt-2.5 text-[15px] text-slate-200 max-w-2xl">
+              <p className="mt-2.5 text-[15px] text-slate-300 max-w-2xl">
                 {ALLOYS.join(" • ")}
               </p>
             </div>
@@ -448,7 +457,7 @@ export default function ProductsClient() {
                 href="/docs/catalogue-mipl.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#002E63] bg-[#FFCC00] hover:bg-yellow-400 rounded transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white border border-white/25 hover:border-white rounded transition-colors"
               >
                 Download Catalogue ↗
               </a>

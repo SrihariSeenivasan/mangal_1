@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LogoPreloader from "@/components/LogoPreloader";
+import ScrollBackdrop from "@/components/ScrollBackdrop";
 
 const anybody = Anybody({
   subsets: ["latin"],
@@ -96,6 +97,7 @@ export default function RootLayout({
           }}
         />
         <LogoPreloader />
+        <ScrollBackdrop />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

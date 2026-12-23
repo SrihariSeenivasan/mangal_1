@@ -5,117 +5,114 @@ import { useState, useEffect, useRef } from "react";
 const MILESTONES = [
   {
     year: "1965",
+    shortLabel: "10 MT",
     title: "Mangal Foundry",
     area: "3,000 Sq. Ft.",
-    areaNum: 3,
     capacity: "10 MT / PM",
-    process: "Grey Cast Iron Castings",
+    process: "Grey Cast Iron",
     story:
-      "The foundation stone of Mangal Group—beginning with grey cast iron manufacturing in a 3,000 sq. ft. facility.",
+      "Where it all began: our very first foundry in 1965, making 10 tonnes of grey cast iron parts every month.",
   },
   {
     year: "1974",
+    shortLabel: "50 MT",
     title: "Jay Mangal Foundry",
     area: "9,000 Sq. Ft.",
-    areaNum: 9,
     capacity: "50 MT / PM",
-    process: "Grey Cast Iron Castings",
+    process: "Grey Cast Iron",
     story:
-      "Expanded capacity 5× to 50 MT/PM, establishing regional leadership in industrial grey iron castings.",
+      "Grew 5 times bigger! Expanded into a 9,000 sq. ft. plant producing 50 tonnes per month.",
   },
   {
     year: "1977",
+    shortLabel: "Machine Shop",
     title: "Jay Ram Industries",
     area: "9,000 Sq. Ft.",
-    areaNum: 9,
     capacity: "Precision Shop",
-    process: "Dedicated Machine Shop",
+    process: "Machining",
     story:
-      "Added in-house machining capabilities to deliver semi-finished and finished components.",
+      "Opened our first dedicated machine shop so customers could get finished, ready-to-use parts.",
   },
   {
     year: "1980",
+    shortLabel: "100 MT",
     title: "Sita Foundry",
     area: "15,000 Sq. Ft.",
-    areaNum: 15,
     capacity: "100 MT / PM",
-    process: "Grey Cast Iron Castings",
+    process: "Grey Cast Iron",
     story:
-      "Crossed the 100 MT/PM production milestone with a 15,000 sq. ft. heavy foundry unit.",
+      "Reached a major milestone—100 tonnes per month inside a 15,000 sq. ft. foundry.",
   },
   {
     year: "1983",
+    shortLabel: "100 MT",
     title: "Jay Mangal Foundry (Exp.)",
     area: "9,000 Sq. Ft.",
-    areaNum: 16,
     capacity: "100 MT / PM",
-    process: "Grey Cast Iron Castings",
+    process: "Grey Cast Iron",
     story:
-      "Modernized molding lines to double output within the existing 9,000 sq. ft. footprint.",
+      "Upgraded our molding lines to produce 100 tonnes per month with higher efficiency.",
   },
   {
     year: "1987",
+    shortLabel: "100 MT",
     title: "Jay Casting Company",
     area: "10,000 Sq. Ft.",
-    areaNum: 18,
     capacity: "100 MT / PM",
-    process: "Grey Cast Iron Castings",
+    process: "Grey Cast Iron",
     story:
-      "Expanded multi-unit group capacity to serve growing domestic OEM demand.",
+      "Added another 10,000 sq. ft. casting unit to serve growing industrial demand across India.",
   },
   {
     year: "1988",
+    shortLabel: "125 MT",
     title: "Mangal Industries",
     area: "22,000 Sq. Ft.",
-    areaNum: 22,
     capacity: "125 MT / PM",
-    process: "Grey Cast Iron Castings",
+    process: "Grey Cast Iron",
     story:
-      "Commissioned a 22,000 sq. ft. plant, scaling grey iron output to 125 MT/PM.",
+      "Opened a 22,000 sq. ft. facility, scaling grey cast iron production to 125 tonnes per month.",
   },
   {
     year: "1995",
+    shortLabel: "Group Growth",
     title: "Sudhang Casting",
     area: "Group Unit",
-    areaNum: 26,
     capacity: "Expanded Ops",
     process: "Foundry Operations",
     story:
-      "Strengthened group metallurgical capabilities and customer supply reliability.",
+      "Expanded group foundry operations, strengthening our supply chain and metallurgical expertise.",
   },
   {
     year: "2004",
+    shortLabel: "20 MT Inv.",
     title: "Mangal Invest Cast Pvt. Ltd.",
     area: "9,500 Sq. Ft.",
-    areaNum: 38,
     capacity: "20 MT / PM",
-    process: "Lost-Wax Investment Casting",
+    process: "Investment Casting",
     story:
-      "Entered precision lost-wax investment casting at Aji GIDC, Rajkot across ferrous & non-ferrous alloys.",
+      "A big leap forward! Launched our precision lost-wax Investment Casting plant at Aji GIDC, Rajkot.",
   },
   {
     year: "2021",
+    shortLabel: "80,000 Sq.Ft.",
     title: "MICPL Shapar Expansion",
     area: "80,000 Sq. Ft.",
-    areaNum: 80,
     capacity: "90 MT / PM",
-    process: "Investment Casting + CNC Shop",
+    process: "Investment Casting + CNC",
     story:
-      "Commissioned our 80,000 sq. ft. Shapar mega-campus with 36,000 sq. ft. foundry & 9,000 sq. ft. CNC machine shop.",
+      "Built our modern 80,000 sq. ft. Shapar mega-campus producing 90 MT/PM of precision alloys + CNC machining.",
   },
 ];
 
-// Plot 10 smooth ascending points inside viewBox 0 0 900 300
+// Simple linear ascending steps so everyone can read the growth at a glance
 const POINTS = MILESTONES.map((m, i) => {
-  const x = 48 + i * 89;
-  // Non-linear scale emphasizing the 2004 -> 2021 leap
-  const normalized = Math.pow((i + 1) / MILESTONES.length, 1.25);
-  const y = 245 - normalized * 185;
+  const x = 58 + i * 88;
+  const y = 232 - i * 19;
   return { x, y, ...m };
 });
 
 function buildSmoothPath(pts: typeof POINTS) {
-  if (pts.length === 0) return "";
   let d = `M ${pts[0].x} ${pts[0].y}`;
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i];
@@ -127,10 +124,9 @@ function buildSmoothPath(pts: typeof POINTS) {
 }
 
 const FULL_CURVE = buildSmoothPath(POINTS);
-const AREA_CURVE = `${FULL_CURVE} L ${POINTS[POINTS.length - 1].x} 260 L ${POINTS[0].x} 260 Z`;
+const AREA_CURVE = `${FULL_CURVE} L ${POINTS[POINTS.length - 1].x} 252 L ${POINTS[0].x} 252 Z`;
 
 export default function GrowthStoryGraph() {
-  // Continuous float progress from 0 to 1
   const [progress, setProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const rafRef = useRef<number | null>(null);
@@ -142,7 +138,7 @@ export default function GrowthStoryGraph() {
       return;
     }
 
-    const durationMs = 9500; // Smooth 9.5s story sweep
+    const durationMs = 11000;
     const tick = (now: number) => {
       if (lastTimeRef.current === null) lastTimeRef.current = now;
       const dt = now - lastTimeRef.current;
@@ -150,10 +146,7 @@ export default function GrowthStoryGraph() {
 
       setProgress((prev) => {
         const next = prev + dt / durationMs;
-        if (next >= 1) {
-          return 0; // Smoothly loop the story
-        }
-        return next;
+        return next >= 1 ? 0 : next;
       });
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -164,13 +157,9 @@ export default function GrowthStoryGraph() {
     };
   }, [isPlaying]);
 
-  const activeIdx = Math.min(
-    MILESTONES.length - 1,
-    Math.floor(progress * MILESTONES.length)
-  );
+  const activeIdx = Math.min(MILESTONES.length - 1, Math.floor(progress * MILESTONES.length));
   const active = MILESTONES[activeIdx];
 
-  // Interpolated gliding marker position along the x-axis
   const exactIdx = progress * (POINTS.length - 1);
   const i0 = Math.floor(exactIdx);
   const i1 = Math.min(POINTS.length - 1, i0 + 1);
@@ -179,91 +168,80 @@ export default function GrowthStoryGraph() {
   const glideY = POINTS[i0].y + (POINTS[i1].y - POINTS[i0].y) * frac;
 
   return (
-    <div className="bg-[#002E63] text-white rounded border-2 border-[#002E63] p-5 sm:p-8">
-      {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/15">
+    <div className="bg-white rounded border-2 border-[#002E63] overflow-hidden">
+      {/* Clear Header Bar */}
+      <div className="bg-[#002E63] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#FFCC00]">
-            Graph of Success Since 1965
+            Graph of Success • 1965 to 2021
           </span>
-          <p className="mt-1 text-sm text-slate-200">
-            Watch six decades of continuous foundry &amp; machining expansion, or click any year.
+          <p className="mt-0.5 text-sm text-slate-200">
+            Click any year below to see how Mangal grew from 3,000 sq. ft. to 80,000 sq. ft.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
-          className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] bg-[#FF6200] text-white hover:bg-[#FFCC00] hover:text-[#002E63] rounded transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center px-5 py-2 text-xs font-semibold uppercase tracking-[0.1em] bg-[#FF6200] text-white hover:bg-[#FFCC00] hover:text-[#002E63] rounded transition-colors cursor-pointer shrink-0"
         >
-          {isPlaying ? "⏸ Pause Story" : "▶ Auto-Play Story"}
+          {isPlaying ? "⏸ Pause Story" : "▶ Play Story"}
         </button>
       </div>
 
-      {/* Smoothly Animated SVG Chart */}
-      <div className="mt-6 overflow-x-auto pb-2">
-        <div className="min-w-[680px]">
-          <svg viewBox="0 0 900 290" className="w-full h-60 sm:h-72 overflow-visible">
+      {/* High-Contrast, Easy-to-Read Growth Graph */}
+      <div className="p-4 sm:p-6 bg-[#F8FAFC] overflow-x-auto">
+        <div className="min-w-[700px]">
+          <svg viewBox="0 0 920 295" className="w-full h-64 sm:h-72 overflow-visible">
             <defs>
               <clipPath id="growthSweepClip">
-                <rect x="0" y="0" width={glideX + 8} height="290" />
+                <rect x="0" y="0" width={glideX + 10} height="295" />
               </clipPath>
             </defs>
 
+            {/* Simple Y-Axis Growth Labels */}
+            <text x="12" y="236" className="text-[10px] font-semibold fill-slate-500">
+              START
+            </text>
+            <text x="12" y="146" className="text-[10px] font-semibold fill-slate-500">
+              SCALE UP
+            </text>
+            <text x="12" y="64" className="text-[10px] font-semibold fill-[#FF6200]">
+              80,000 SQ.FT
+            </text>
+
             {/* Horizontal Grid Lines */}
-            {[60, 110, 160, 210, 260].map((y) => (
+            {[60, 145, 232].map((y) => (
               <line
                 key={y}
-                x1="24"
+                x1="50"
                 y1={y}
-                x2="876"
+                x2="885"
                 y2={y}
-                stroke="#FFFFFF"
-                strokeOpacity="0.12"
+                stroke="#CBD5E1"
                 strokeWidth="1"
                 strokeDasharray="4 4"
               />
             ))}
 
-            {/* Vertical Footprint Bars */}
-            {POINTS.map((pt, i) => {
-              const barHeight = 260 - pt.y;
-              const isReached = i <= activeIdx;
-              return (
-                <rect
-                  key={`bar-${pt.year}`}
-                  x={pt.x - 14}
-                  y={isReached ? pt.y : 260}
-                  width="28"
-                  height={isReached ? barHeight : 0}
-                  rx="3"
-                  fill={i === activeIdx ? "#FF6200" : "#FFFFFF"}
-                  fillOpacity={i === activeIdx ? 0.35 : 0.12}
-                  className="transition-all duration-500"
-                />
-              );
-            })}
-
             {/* Base Faint Trajectory */}
             <path
               d={FULL_CURVE}
               fill="none"
-              stroke="#FFFFFF"
-              strokeOpacity="0.22"
-              strokeWidth="2.5"
+              stroke="#CBD5E1"
+              strokeWidth="3"
               strokeDasharray="6 6"
             />
 
             {/* Smoothly Sweeping Active Curve & Area */}
             <g clipPath="url(#growthSweepClip)">
-              <path d={AREA_CURVE} fill="#FF6200" fillOpacity="0.16" />
-              <path d={FULL_CURVE} fill="none" stroke="#FFCC00" strokeWidth="3.5" />
+              <path d={AREA_CURVE} fill="#FF6200" fillOpacity="0.12" />
+              <path d={FULL_CURVE} fill="none" stroke="#FF6200" strokeWidth="4" />
             </g>
 
-            {/* Smoothly Gliding Tracer */}
-            <circle cx={glideX} cy={glideY} r="12" fill="#FF6200" fillOpacity="0.35" />
-            <circle cx={glideX} cy={glideY} r="5.5" fill="#FFCC00" stroke="#FFFFFF" strokeWidth="2" />
+            {/* Gliding Highlight Ring */}
+            <circle cx={glideX} cy={glideY} r="13" fill="#FFCC00" fillOpacity="0.45" />
 
-            {/* Interactive Milestone Nodes */}
+            {/* Milestone Nodes with Clear Year & Output Labels */}
             {POINTS.map((pt, i) => {
               const isActive = i === activeIdx;
               const isPassed = i <= activeIdx;
@@ -279,30 +257,32 @@ export default function GrowthStoryGraph() {
                   <circle
                     cx={pt.x}
                     cy={pt.y}
-                    r={isActive ? 8 : 5.5}
-                    fill={isActive ? "#FF6200" : isPassed ? "#FFCC00" : "#002E63"}
-                    stroke="#FFFFFF"
-                    strokeWidth="2"
+                    r={isActive ? 9 : 6.5}
+                    fill={isActive ? "#FF6200" : isPassed ? "#002E63" : "#FFFFFF"}
+                    stroke={isActive ? "#FFCC00" : "#002E63"}
+                    strokeWidth="2.5"
                   />
-                  <text
-                    x={pt.x}
-                    y={278}
-                    textAnchor="middle"
-                    className={`text-[11px] font-semibold ${
-                      isActive ? "fill-[#FFCC00]" : "fill-white/80"
-                    }`}
-                  >
-                    {pt.year}
-                  </text>
+                  {/* Short Capacity Label Above Dot */}
                   <text
                     x={pt.x}
                     y={pt.y - 14}
                     textAnchor="middle"
-                    className={`text-[10px] font-medium ${
-                      isActive ? "fill-[#FFCC00] opacity-100" : "fill-white/70 opacity-0"
-                    } transition-opacity duration-300`}
+                    className={`text-[10px] font-semibold ${
+                      isActive ? "fill-[#FF6200]" : "fill-[#002E63]/75"
+                    }`}
                   >
-                    {pt.capacity}
+                    {pt.shortLabel}
+                  </text>
+                  {/* Year Label Along Bottom Axis */}
+                  <text
+                    x={pt.x}
+                    y={278}
+                    textAnchor="middle"
+                    className={`text-[12px] font-semibold ${
+                      isActive ? "fill-[#FF6200]" : "fill-[#002E63]"
+                    }`}
+                  >
+                    {pt.year}
                   </text>
                 </g>
               );
@@ -311,11 +291,11 @@ export default function GrowthStoryGraph() {
         </div>
       </div>
 
-      {/* Active Chapter Spotlight */}
-      <div className="mt-4 p-5 sm:p-6 bg-[#000000]/40 border border-white/15 border-l-4 border-l-[#FF6200] rounded">
+      {/* Plain-English Chapter Story Card */}
+      <div className="p-5 sm:p-6 bg-[#002E63] text-white border-t-4 border-[#FF6200]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-block px-3 py-1 text-xs font-semibold bg-[#FF6200] text-white rounded">
-            {active.year} • Chapter {activeIdx + 1} of {MILESTONES.length}
+            Year {active.year} • Step {activeIdx + 1} of {MILESTONES.length}
           </span>
           <span className="text-xs font-medium uppercase tracking-wider text-[#FFCC00]">
             {active.process}
@@ -325,15 +305,15 @@ export default function GrowthStoryGraph() {
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-8">
             <h3 className="text-xl sm:text-2xl font-semibold text-white">{active.title}</h3>
-            <p className="mt-2 text-[15px] text-slate-200 leading-relaxed">{active.story}</p>
+            <p className="mt-1.5 text-base text-slate-100 leading-relaxed">{active.story}</p>
           </div>
           <div className="lg:col-span-4 grid grid-cols-2 gap-3">
             <div className="p-3 bg-white/10 rounded">
-              <p className="text-[10px] uppercase tracking-wider text-[#FFCC00]">Facility Size</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#FFCC00]">Plant Area</p>
               <p className="mt-0.5 text-sm sm:text-base font-semibold text-white">{active.area}</p>
             </div>
             <div className="p-3 bg-white/10 rounded">
-              <p className="text-[10px] uppercase tracking-wider text-[#FFCC00]">Capacity</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#FFCC00]">Output</p>
               <p className="mt-0.5 text-sm sm:text-base font-semibold text-white">
                 {active.capacity}
               </p>

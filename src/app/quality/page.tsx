@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ProcessStory from "@/components/ProcessStory";
 
 export const metadata: Metadata = {
@@ -164,31 +165,43 @@ const CERTIFICATIONS = [
 
 export default function QualityPage() {
   return (
-    <div>
+    <div className="bg-transparent text-black">
       {/* Header */}
-      <section className="bg-[#002E63] text-white py-12 sm:py-16">
+      <section className="bg-[#002E63]/40 text-white py-12 sm:py-16 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FFCC00]">
-            Quality Assurance &amp; Material Testing
-          </p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight">
-            Testing of Mechanical &amp; Technological Properties
-          </h1>
-          <p className="mt-3 text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
-            Every heat is spectrometer-verified prior to pouring, and every component undergoes
-            rigorous dimensional, mechanical, and non-destructive testing.
-          </p>
+          <div className="bg-[#002E63]/55 backdrop-blur-sm border border-white/15 rounded-lg p-6 sm:p-10">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-300 mb-4">
+              <Link href="/" className="hover:text-white transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-[#FF6200] font-semibold">Quality</span>
+            </div>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-200">
+              Quality Assurance &amp; Material Testing
+            </p>
+            <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12]">
+              Testing of Mechanical &amp; Technological Properties
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+              Every heat is spectrometer-verified prior to pouring, and every component undergoes
+              rigorous dimensional, mechanical, and non-destructive testing.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* 21-Step Interactive Manufacturing Story */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FF6200]">
-              The Process
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-[#002E63]">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-[2px] w-6 bg-[#FF6200]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6200]">
+                The Process
+              </span>
+            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-[#002E63] tracking-tight">
               21-Stage Controlled Manufacturing Journey
             </h2>
           </div>
@@ -198,27 +211,33 @@ export default function QualityPage() {
       </section>
 
       {/* Casting / Machining / Raw Material Labs */}
-      <section className="py-10 sm:py-12 bg-[#F8FAFC] border-y border-slate-200">
+      <section className="py-12 sm:py-16 bg-[#002E63]/40 border-y border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FF6200]">
-              In-House Laboratories
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-[#002E63]">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-[2px] w-6 bg-[#FF6200]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFCC00]">
+                In-House Laboratories
+              </span>
+            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Casting, Machining (OS) &amp; Raw Material Testing
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TESTING_FACILITIES.map((group) => (
-              <div key={group.category} className="bg-white p-6 rounded border border-slate-200">
+              <div
+                key={group.category}
+                className="bg-white p-6 rounded-lg border border-slate-200 hover:border-[#002E63] transition-colors"
+              >
                 <h3 className="text-lg font-semibold text-[#002E63] pb-3 border-b border-slate-200">
                   {group.category}
                 </h3>
-                <ul className="mt-4 space-y-2 text-[15px] text-slate-700">
+                <ul className="mt-4 space-y-2.5 text-[15px] text-slate-600">
                   {group.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF6200] mt-2 shrink-0" />
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#002E63] mt-2 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -230,40 +249,46 @@ export default function QualityPage() {
       </section>
 
       {/* Full Testing & Inspection Equipment Photo Gallery (All PDF Lab Images) */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FF6200]">
-              Testing Equipment Gallery
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-[#002E63]">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-[2px] w-6 bg-[#FF6200]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6200]">
+                Testing Equipment Gallery
+              </span>
+            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-[#002E63] tracking-tight">
               Accredited Inspection &amp; NDT Facilities
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {LAB_GALLERY.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {LAB_GALLERY.map((item, idx) => (
               <div
                 key={item.src}
-                className="rounded overflow-hidden border border-slate-200 bg-white flex flex-col"
+                className="group rounded-lg overflow-hidden border border-slate-200 hover:border-[#002E63] transition-colors bg-white flex flex-col"
               >
-                <div className="bg-[#F8FAFC] border-b border-slate-200 p-2 flex items-center justify-center">
+                <div className="relative w-full aspect-[16/10] bg-[#F8FAFC] border-b border-slate-100 p-2">
+                  <span className="absolute top-3 left-3 z-10 px-2 py-0.5 text-[10px] font-semibold tracking-wider bg-white text-[#002E63] border border-slate-200 rounded">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                   <Image
                     src={item.src}
                     alt={item.title}
-                    width={480}
-                    height={320}
-                    className="w-full h-52 object-contain"
+                    fill
+                    className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
                 <div className="p-5 flex-1">
                   <h3 className="text-base font-semibold uppercase tracking-wide text-[#002E63]">
                     {item.title}
                   </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
+                  <ul className="mt-3 space-y-2 text-sm text-slate-600 leading-relaxed">
                     {item.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF6200] mt-2 shrink-0" />
+                      <li key={pt} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#002E63] mt-2 shrink-0" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -276,14 +301,25 @@ export default function QualityPage() {
       </section>
 
       {/* Certifications */}
-      <section className="py-10 sm:py-12 bg-[#F8FAFC] border-t border-slate-200">
+      <section className="py-12 sm:py-16 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#002E63] mb-6">
-            Accreditations &amp; Compliance
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-[2px] w-6 bg-[#FF6200]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6200]">
+                Standards
+              </span>
+            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-[#002E63] tracking-tight">
+              Accreditations &amp; Compliance
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {CERTIFICATIONS.map((cert) => (
-              <div key={cert.code} className="p-6 rounded border-2 border-[#002E63] bg-white">
+              <div
+                key={cert.code}
+                className="p-6 rounded-lg border border-slate-200 border-t-2 border-t-[#002E63] bg-white"
+              >
                 <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#FF6200]">
                   {cert.issuer}
                 </p>
