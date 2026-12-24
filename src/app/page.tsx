@@ -5,17 +5,17 @@ import FoundrySpecsSection from "@/components/FoundrySpecsSection";
 
 const TOP_PILLARS = [
   {
-    num: "01",
+    
     title: "55+ Years Heritage",
     desc: "Continuous foundry excellence since 1965, serving global OEMs.",
   },
   {
-    num: "02",
+    
     title: "80,000 Sq. Ft. Campus",
     desc: "36,000 sq. ft. automated foundry & 9,000 sq. ft. CNC machine shop.",
   },
   {
-    num: "03",
+    
     title: "< 2 Weeks Prototyping",
     desc: "In-house 3D printing patterns for rapid sample qualification.",
   },
@@ -130,12 +130,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
           <div className="grid grid-cols-1 md:grid-cols-3 bg-white border border-slate-200 shadow-lg divide-y md:divide-y-0 md:divide-x divide-slate-200">
           {TOP_PILLARS.map((item) => (
-            <div key={item.num} className="p-7 sm:p-8 flex items-start gap-4">
-              <span className="text-2xl font-bold text-[#FF6200] leading-none">{item.num}</span>
-              <div>
-                <h2 className="text-lg font-semibold text-[#002E63]">{item.title}</h2>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-              </div>
+            <div key={item.title} className="p-7 sm:p-8">
+              <h2 className="text-lg font-semibold text-[#002E63]">{item.title}</h2>
+              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
             </div>
           ))}
           </div>
